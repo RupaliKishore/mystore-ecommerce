@@ -222,4 +222,4 @@ Each Java service is a standard Maven project with `controller`, `service`, `rep
 ## Author
 
 **Rupali Tompe**, Java Developer, Pune, India
-GitHub: [RupaliKishore](https://github.com/RupaliKishore)
+GitHub: [RupaliKishore](https://github.com/RupaliKishore/mystore-ecommerce)
