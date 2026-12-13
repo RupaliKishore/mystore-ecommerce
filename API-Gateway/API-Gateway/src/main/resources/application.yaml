@@ -1,0 +1,54 @@
+server:
+  port: 8089
+
+spring:
+  application:
+    name: API-Gateway
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            # Each route: path prefix -> any registered instance of that service (found through Eureka)
+            - id: user-service
+              uri: lb://User-Service
+              predicates:
+                - Path=/api/users/**
+
+            - id: product-service
+              uri: lb://Product-Service
+              predicates:
+                - Path=/api/products/**
+
+            - id: cart-service
+              uri: lb://Cart-Service
+              predicates:
+                - Path=/api/carts/**
+
+            - id: order-service
+              uri: lb://Order-Service
+              predicates:
+                - Path=/api/orders/**
+
+            # Payment-Service is called by Order-Service internally. Only READ access is exposed
+            # to the outside world; charging/refunding is not reachable through the gateway.
+            - id: payment-service
+              uri: lb://Payment-Service
+              predicates:
+                - Path=/api/payments/**
+                - Method=GET
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway

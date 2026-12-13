@@ -1,0 +1,10 @@
+# Shared by EVERY service that connects to the Config Service.
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+spring:
+  jpa:
+    show-sql: false

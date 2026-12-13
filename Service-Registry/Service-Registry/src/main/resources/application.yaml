@@ -1,0 +1,19 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: Service-Registry
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    # This app IS the registry, so it must not register with / fetch from itself
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+  server:
+    # Helpful during local development to evict dead instances quickly
+    enable-self-preservation: false

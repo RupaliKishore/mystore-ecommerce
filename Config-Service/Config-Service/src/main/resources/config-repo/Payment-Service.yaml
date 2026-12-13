@@ -1,0 +1,4 @@
+# Served only to Payment-Service (file name must match spring.application.name exactly).
+logging:
+  level:
+    com.payment.service: DEBUG

@@ -1,0 +1,19 @@
+# One PostgreSQL server, one database per service (database-per-service pattern).
+# Start:  docker compose up -d
+# Reset everything (deletes data!):  docker compose down -v
+# Use THIS file instead of the one inside User-Service (same container name/port).
+services:
+  postgres:
+    image: postgres:16
+    container_name: ecommerce-users-db
+    environment:
+      POSTGRES_DB: ecommerce_users
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres-init:/docker-entrypoint-initdb.d:ro
+volumes:
+  pgdata:
